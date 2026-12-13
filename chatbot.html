@@ -1,153 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
+<!-- Xgo — v1.3.2 — single file, no external requests, works offline -->
+<html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Chatbot Starter Kit — Demo</title>
+<title>AI Chatbot Starter Kit</title>
 <style>
-  /* EDIT ME: Change the colours below to match your business. */
-  :root { --accent: #1a73e8; --bg: #f4f6f8; --bubble-user: #1a73e8; --bubble-bot: #ffffff; }
-  * { box-sizing: border-box; }
-  body { font-family: Arial, Helvetica, sans-serif; background: var(--bg); margin: 0; padding: 20px; color: #222; }
-  .wrap { max-width: 560px; margin: 0 auto; background: #fff; border: 1px solid #ddd; border-radius: 12px; overflow: hidden; }
-  header { background: var(--accent); color: #fff; padding: 16px 20px; }
-  header h1 { font-size: 20px; margin: 0 0 4px; }
-  header p { font-size: 14px; margin: 0; opacity: 0.9; }
-  #chat { height: 380px; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
-  .msg { max-width: 85%; padding: 10px 14px; border-radius: 12px; line-height: 1.45; font-size: 15px; white-space: pre-wrap; }
-  .bot { background: var(--bubble-bot); border: 1px solid #ddd; align-self: flex-start; }
-  .user { background: var(--bubble-user); color: #fff; align-self: flex-end; }
-  .row { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid #ddd; }
-  #input { flex: 1; padding: 10px; font-size: 15px; border: 1px solid #ccc; border-radius: 8px; }
-  button { padding: 10px 16px; font-size: 15px; background: var(--accent); color: #fff; border: none; border-radius: 8px; cursor: pointer; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 14px; }
-  .chips button { background: #eef3fb; color: #1a3a6b; font-size: 13px; padding: 6px 10px; }
-  footer { padding: 10px 16px; font-size: 12px; color: #666; border-top: 1px solid #eee; }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <!-- EDIT ME: Change the business name and welcome message below. -->
-    <h1>Your Business Name — Chat</h1>
-    <p>Ask us a question — we answer from our FAQ list.</p>
-  </header>
-  <div id="chat"></div>
-  <div class="chips" id="chips"></div>
-  <div class="row">
-    <input id="input" type="text" placeholder="Type your question here…" autocomplete="off">
-    <button id="send">Send</button>
-  </div>
-  <footer>Demo only. This chatbot answers from the FAQ list in this file. It does not use AI, and it does not send your message anywhere.</footer>
+:root{--navy:#0F2A44;--teal:#0E7C7B;--gold:#C9A227;--bg:#F4F6F8;--text:#1B2A3A;--muted:#5A6B7C;--border:#D8E0E8}
+*{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);margin:0;padding:20px;color:var(--text);font-size:18px;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+header{background:var(--navy);color:#fff;padding:20px} header h1{font-size:24px;margin:0 0 4px} header h1 span{font-size:14px;background:var(--gold);color:#1B2A3A;padding:3px 10px;border-radius:20px;vertical-align:middle;margin-left:8px}
+header p{font-size:16px;margin:0;color:#C7D6E2}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px;border-bottom:2px solid var(--teal)}
+nav button{font-size:16px;padding:9px 14px;border:1px solid var(--border);background:#fff;border-radius:8px;cursor:pointer;color:var(--navy)}
+nav button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.screen{display:none;padding:16px} .screen.active{display:block}
+#chat{height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 0}
+.msg{max-width:88%;padding:11px 14px;border-radius:12px;line-height:1.5;font-size:18px;white-space:pre-wrap}
+.bot{background:#EEF3F6;border:1px solid var(--border);align-self:flex-start}
+.user{background:var(--teal);color:#fff;align-self:flex-end}
+.row{display:flex;gap:8px;padding-top:12px} #input{flex:1;padding:11px;font-size:17px;border:1px solid #B9C6D2;border-radius:8px}
+button{padding:11px 16px;font-size:17px;background:var(--teal);color:#fff;border:none;border-radius:8px;cursor:pointer}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--border)}
+button.gold{background:var(--gold);color:#1B2A3A}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+.chips button{background:#E6F2F2;color:#0F2A44;font-size:15px;padding:7px 11px}
+footer{padding:12px 16px;font-size:15px;color:var(--muted);border-top:1px solid #eee}
+label{font-weight:700;display:block;margin:12px 0 6px} input,select{font-size:17px;padding:11px;border:1px solid #B9C6D2;border-radius:8px;width:100%}
+.faq{border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:10px} .faq h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.muted{color:var(--muted);font-size:16px}
+</style></head><body><div class="wrap">
+<header><h1 id="bizTitle">Coolum Bakery — Chat <span>v1.3.2</span></h1><p>Ask us a question — we answer from our FAQ list.</p></header>
+<nav><button data-screen="chat" class="active">Chat</button><button data-screen="faqs">All FAQs</button><button data-screen="settings">Settings</button><button data-screen="help">Help &amp; Privacy</button></nav>
+<section class="screen active" id="chat"><div id="chatbox"></div><div class="chips" id="chips"></div>
+<div class="row"><input id="input" type="text" placeholder="Type your question here…" autocomplete="off" maxlength="500"><button id="send">Send</button><button id="clear" class="ghost" type="button">Clear</button></div>
+<p class="muted">Answers come from the FAQ list in this file. Nothing you type leaves this browser.</p></section>
+<section class="screen" id="faqs"><h2 style="color:var(--navy);font-size:22px;margin-top:0">All FAQs</h2><p class="muted">Tap any question to ask it in the chat.</p><div id="faqlist"></div></section>
+<section class="screen" id="settings"><h2 style="color:var(--navy);font-size:22px;margin-top:0">Settings</h2>
+<label for="biz">Business name</label><input id="biz" type="text" value="Coolum Bakery">
+<label for="contact">Contact details shown when there is no FAQ answer</label><input id="contact" type="text" value="Email us at hello@coolumbakery.example or call 07 0000 0000.">
+<label for="welcome">Welcome message</label><input id="welcome" type="text" value="Hi, welcome! Ask me about opening hours, delivery, prices, refunds, or bookings.">
+<p class="muted">Saved on this device only. To change the FAQ answers themselves, edit the FAQ list in this file (search for EDIT ME).</p>
+<button id="save" class="gold">Save settings</button> <button id="reset" class="ghost">Reset settings</button><p id="savedmsg" class="muted"></p></section>
+<section class="screen" id="help"><h2 style="color:var(--navy);font-size:22px;margin-top:0">Help &amp; Privacy</h2>
+<p><b>How it works:</b> type a question and the chatbot matches keywords in your FAQ list. If there is no match, it says so and gives your contact details instead of guessing.</p>
+<p><b>Try:</b> “What are your opening hours?”, “How much is delivery?”, “What is your refund policy?”</p>
+<h3>Privacy</h3><p>This chatbot works offline in your browser. It stores nothing, sends nothing anywhere, and has no account or tracking. See PRIVACY.md in the pack.</p>
+<p><b>Offline mode:</b> the FAQ chatbot needs no internet connection and no API key.</p>
+<button class="ghost" id="helpChat">Ask a question</button></section>
+<footer>Xgo AI — by Joel Garland • Works offline • No account</footer>
 </div>
-
 <script>
-// ============================================================
-// EDIT ME — YOUR FAQ LIST
-// Replace the example questions and answers below with your own
-// business's real questions and answers. Keep each answer short
-// and true. Add as many entries as you like.
-// - "keywords": words a visitor might type. Use lower-case words.
-// - "answer": the exact answer to show. Do not invent prices,
-//   dates, or policies that are not true for your business.
-// - "contact": shown when no FAQ matches. Change it to your own
-//   email / phone / contact page.
-// ============================================================
-const BUSINESS = {
-  name: "Your Business Name", // EDIT ME
-  contact: "Email us at hello@example.com or call 07 0000 0000." // EDIT ME
-};
-
-const FAQS = [
-  {
-    keywords: ["opening hours", "open", "hours", "when are you open"],
-    answer: "We are open Monday to Friday, 9am to 5pm, and Saturday 9am to 12pm. We are closed on Sundays and public holidays."
-  },
-  {
-    keywords: ["delivery", "shipping", "post", "how long"],
-    answer: "Delivery takes 2 to 5 business days in Australia. Delivery costs $9.95, and is free on orders over $100."
-  },
-  {
-    keywords: ["price", "cost", "how much", "pricing"],
-    answer: "Prices start at $29. See our price list on the website, or tell us what you need and we will send you a quote."
-  },
-  {
-    keywords: ["refund", "return", "returns"],
-    answer: "You can return an item within 30 days if it is unused and in its original packaging. Email us first and we will send you the return steps."
-  },
-  {
-    keywords: ["book", "booking", "appointment", "book in"],
-    answer: "You can book by email or by phone. Tell us the service you want and your preferred day, and we will confirm the closest available time."
-  },
-  {
-    keywords: ["where", "location", "address", "find you"],
-    answer: "We are based on the Sunshine Coast, Queensland. We serve customers across Australia by phone, email, and online."
-  },
-  {
-    keywords: ["contact", "phone", "email", "talk to someone", "human"],
-    answer: "You can reach a real person by email at hello@example.com or by phone on 07 0000 0000, Monday to Friday, 9am to 5pm."
-  }
+// EDIT ME — YOUR FAQ LIST (replace with your own questions and answers)
+const BUSINESS={name:"Coolum Bakery",contact:"Email us at hello@coolumbakery.example or call 07 0000 0000."};
+const FAQS=[
+ {keywords:["opening hours","open","hours","when are you open"],q:"What are your opening hours?",answer:"We are open Monday to Friday, 9am to 5pm, and Saturday 9am to 12pm. We are closed on Sundays and public holidays."},
+ {keywords:["delivery","shipping","post","how long"],q:"How much is delivery?",answer:"Delivery takes 2 to 5 business days in Australia. Delivery costs $9.95, and is free on orders over $100."},
+ {keywords:["price","cost","how much","pricing"],q:"What are your prices?",answer:"Prices start at $29. See our price list on the website, or tell us what you need and we will send you a quote."},
+ {keywords:["refund","return","returns"],q:"What is your refund policy?",answer:"You can return an item within 30 days if it is unused and in its original packaging. Email us first and we will send you the return steps."},
+ {keywords:["book","booking","appointment","book in"],q:"How do I book?",answer:"You can book by email or by phone. Tell us the service you want and your preferred day, and we will confirm the closest available time."},
+ {keywords:["where","location","address","find you"],q:"Where are you located?",answer:"We are based on the Sunshine Coast, Queensland. We serve customers across Australia by phone, email, and online."},
+ {keywords:["contact","phone","email","talk to someone","human"],q:"How do I contact a real person?",answer:"You can reach a real person by email at hello@coolumbakery.example or by phone on 07 0000 0000, Monday to Friday, 9am to 5pm."}
 ];
-// ============================================================
-// End of EDIT ME section. You do not need to change anything
-// below this line to use the chatbot.
-// ============================================================
-
-const chat = document.getElementById("chat");
-const input = document.getElementById("input");
-const chips = document.getElementById("chips");
-
-function addMsg(text, who) {
-  const div = document.createElement("div");
-  div.className = "msg " + who;
-  div.textContent = text;
-  chat.appendChild(div);
-  chat.scrollTop = chat.scrollHeight;
-}
-
-function findAnswer(question) {
-  const q = question.toLowerCase();
-  let best = null, bestScore = 0;
-  for (const faq of FAQS) {
-    let score = 0;
-    for (const kw of faq.keywords) {
-      if (q.includes(kw.toLowerCase())) score += kw.length;
-    }
-    if (score > bestScore) { bestScore = score; best = faq; }
-  }
-  if (best && bestScore > 0) return best.answer;
-  return null;
-}
-
-function reply(question) {
-  const answer = findAnswer(question);
-  if (answer) {
-    addMsg(answer, "bot");
-  } else {
-    addMsg("I don't have an answer to that one in my FAQ list, so I won't guess. " + BUSINESS.contact, "bot");
-  }
-}
-
-function send() {
-  const text = input.value.trim();
-  if (!text) return;
-  addMsg(text, "user");
-  input.value = "";
-  setTimeout(() => reply(text), 300);
-}
-
-document.getElementById("send").addEventListener("click", send);
-input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
-
-// Quick question buttons, built from the FAQ list.
-["What are your opening hours?", "How much is delivery?", "How do I book?", "What is your refund policy?"].forEach((q) => {
-  const b = document.createElement("button");
-  b.textContent = q;
-  b.addEventListener("click", () => { addMsg(q, "user"); setTimeout(() => reply(q), 300); });
-  chips.appendChild(b);
-});
-
-addMsg("Hi, welcome to " + BUSINESS.name + "! Ask me about opening hours, delivery, prices, refunds, or bookings — or tap a question below.", "bot");
-</script>
-</body>
-</html>
+let WELCOME="Hi, welcome! Ask me about opening hours, delivery, prices, refunds, or bookings.";
+try{const s=JSON.parse(localStorage.getItem('garland-chatbot-settings')||'{}'); if(s.name){BUSINESS.name=s.name} if(s.contact){BUSINESS.contact=s.contact} if(s.welcome){WELCOME=s.welcome}}catch(e){}
+document.getElementById('biz').value=BUSINESS.name; document.getElementById('contact').value=BUSINESS.contact; document.getElementById('welcome').value=WELCOME;
+document.getElementById('bizTitle').textContent=BUSINESS.name+" — Chat";
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.screen)));
+const chat=document.getElementById('chatbox'), input=document.getElementById('input');
+function addMsg(text,who){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+function findAnswer(q){q=q.toLowerCase();let best=null,score=0;for(const f of FAQS){if(!f||!Array.isArray(f.keywords)||typeof f.answer!=='string')continue;let s=0;for(const kw of f.keywords){if(typeof kw==='string'&&q.includes(kw.toLowerCase()))s+=kw.length}if(s>score){score=s;best=f}}return best&&score>0?best.answer:null;}
+function reply(q){const a=findAnswer(q);addMsg(a||("I don't have an answer to that one in my FAQ list, so I won't guess. "+BUSINESS.contact),"bot");}
+function send(){const t=input.value.trim();if(!t)return;if(t.length>500){addMsg("Please keep your question under 500 characters.","bot");return}addMsg(t,"user");input.value="";reply(t);}
+document.getElementById('send').addEventListener('click',send);
+document.getElementById('clear').addEventListener('click',()=>{chat.innerHTML="";addMsg(WELCOME+" — tap a question below or type your own.","bot");});
+input.addEventListener('keydown',e=>{if(e.key==='Enter')send();});
+const chips=document.getElementById('chips');
+["What are your opening hours?","How much is delivery?","How do I book?","What is your refund policy?"].forEach(q=>{const b=document.createElement('button');b.textContent=q;b.addEventListener('click',()=>{addMsg(q,"user");reply(q);});chips.appendChild(b);});
+document.getElementById('faqlist').innerHTML=FAQS.map((f,i)=>'<div class="faq"><h3>'+f.q+'</h3><p>'+f.answer+'</p><button data-faq="'+i+'">Ask this question</button></div>').join('');
+document.querySelectorAll('[data-faq]').forEach(b=>b.addEventListener('click',()=>{const f=FAQS[+b.dataset.faq];show('chat');addMsg(f.q,"user");reply(f.q);}));
+document.getElementById('save').addEventListener('click',()=>{BUSINESS.name=document.getElementById('biz').value.trim()||BUSINESS.name;BUSINESS.contact=document.getElementById('contact').value.trim()||BUSINESS.contact;WELCOME=document.getElementById('welcome').value.trim()||WELCOME;try{localStorage.setItem('garland-chatbot-settings',JSON.stringify({name:BUSINESS.name,contact:BUSINESS.contact,welcome:WELCOME}))}catch(e){}document.getElementById('bizTitle').textContent=BUSINESS.name+" — Chat";document.getElementById('savedmsg').textContent='Settings saved on this device.';});
+document.getElementById('reset').addEventListener('click',()=>{try{localStorage.removeItem('garland-chatbot-settings')}catch(e){}document.getElementById('savedmsg').textContent='Settings reset — reload the page to restore the defaults.';});
+document.getElementById('helpChat').addEventListener('click',()=>show('chat'));
+addMsg(WELCOME+" — tap a question below or type your own.","bot");
+</script></body></html>
